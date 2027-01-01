@@ -120,12 +120,21 @@ For real-world benchmark datasets (optional), see [Loghub](https://github.com/lo
 
 ---
 
-## Screenshots
+## 📸 Application Screenshots
 
-*Add dashboard screenshots here after running `streamlit run app.py` locally (Overview & Charts, Suspicious Logs, Live Replay Demo, and Saved Alerts).*
+### 1. Dashboard Overview
+![LogIQ Dashboard](screenshots/dashboard.png)
+
+### 2. Suspicious Log Detection
+![Suspicious Logs](screenshots/suspicious-logs.png)
+
+### 3. Live Replay Demo
+![Live Replay](screenshots/live-replay.png)
+
+### 4. Saved Alerts
+![Saved Alerts](screenshots/saved-alerts.png)
 
 ---
-
 ## Limitations & Future Enhancements
 
 **Current MVP Limitations:**
