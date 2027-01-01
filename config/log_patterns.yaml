@@ -1,0 +1,55 @@
+# Regex rules for log normalization & variable masking (pure Python, zero paid APIs)
+masking_rules:
+  - name: uuid
+    pattern: '\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b'
+    replacement: "<UUID>"
+  - name: block_id
+    pattern: '\bblk_-?\d+\b'
+    replacement: "<BLK>"
+  - name: batch_or_job
+    pattern: '\b(batch|job|core)[_.]\d+\b'
+    replacement: '\1_<NUM>'
+  - name: ip_port
+    pattern: '\b(?:\d{1,3}\.){3}\d{1,3}:\d+\b'
+    replacement: "<IP_PORT>"
+  - name: ip
+    pattern: '\b(?:\d{1,3}\.){3}\d{1,3}\b'
+    replacement: "<IP>"
+  - name: hex
+    pattern: '\b0x[0-9a-fA-F]+\b'
+    replacement: "<HEX>"
+  - name: hex_id
+    pattern: '\b(?=[0-9a-fA-F]*[a-fA-F])(?=[0-9a-fA-F]*\d)[0-9a-fA-F]{8,}\b'
+    replacement: "<ID>"
+  - name: path
+    pattern: '(?:/[A-Za-z0-9._-]+){2,}'
+    replacement: "<PATH>"
+  - name: kv_number
+    pattern: '(?<=[=\-_:])\d+(?:\.\d+)?(?=[A-Za-z%]*\b)'
+    replacement: "<NUM>"
+  - name: unit_number
+    pattern: '\b\d+(?:\.\d+)?(?:ms|s|MB|GB|KB|C|%)\b'
+    replacement: "<NUM>"
+  - name: number
+    pattern: '\b\d+(?:\.\d+)?\b'
+    replacement: "<NUM>"
+
+critical_keywords:
+  - fatal
+  - panic
+  - kernel panic
+  - out of memory
+  - oom
+  - segfault
+  - uncorrectable
+  - machine check
+  - crash
+  - deadlock
+  - disk full
+  - data corruption
+  - failure
+  - exception
+  - timeout
+  - brute-force
+  - eio
+
